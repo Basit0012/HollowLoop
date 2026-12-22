@@ -1,144 +1,55 @@
 # Hollow Loop
 
-A **3D psychological horror game** developed in **Unity** as a rapid game development project, completed within **7 days**. The game places players inside a mysterious looping environment where reality gradually distorts, forcing them to explore, solve environmental puzzles, and uncover hidden clues to escape the endless cycle.
+A short first-person psychological horror game made in **Unity 6** and **C#** in 7 days.
 
-## 🎮 Project Overview
+You land in Shimla late at night and take a taxi to a village that is on no map. The driver will not stay. Find the key, open the village gate, and learn what was real. The story is told in Hinglish.
 
-**Duration:** 7 Days
+## Gameplay
 
-Hollow Loop was designed, developed, and polished from concept to a fully playable prototype during a one-week development sprint. The project demonstrates rapid prototyping, gameplay programming, modular system architecture, level design, lighting, UI development, and optimization using **Unity** and **C#**.
+1. **Intro:** typewriter story text and a flight video, then the game scene loads.
+2. **Taxi ride:** the taxi drives itself and stops at a trigger, where you get out and take control.
+3. **Village:** explore in the dark with a flashlight and find the Village Key.
+4. **Gate:** it stays locked until you have the key, then opens slowly.
+5. **Ending:** a fade to black, an ending video and the final story text.
 
-The primary objective was to build a polished horror experience while following industry-standard development practices such as modular scripting, version control, iterative testing, and reusable game systems.
+## Controls
 
----
+| Key | Action |
+|---|---|
+| W A S D | Move |
+| Mouse | Look |
+| F | Flashlight on/off |
+| Space or Enter | Show the full line / next line in story scenes |
 
-## ✨ Features
+## What I built
 
-* First-person player controller with smooth movement and camera controls
-* Interactive object and environmental interaction system
-* Psychological horror events triggered through scripted game logic
-* Dynamic lighting and atmospheric visual effects
-* Immersive background music and 3D spatial audio
-* Inventory and collectible system
-* Environmental puzzle mechanics
-* Checkpoint and progression system
-* Multiple scripted horror sequences and jump scares
-* Interactive UI including pause menu, game over screen, and objective prompts
-* Optimized scenes for smooth gameplay performance
-* Modular architecture allowing easy feature expansion
+| System | Script |
+|---|---|
+| Intro sequence with typewriter text, video and scene loading | [`IntroManager.cs`](Assets/Script/IntroManager.cs) |
+| Self-driving taxi and hand-over to the player | [`AutoTaxi.cs`](Assets/AutoTaxi.cs), [`StopTaxiTrigger.cs`](Assets/StopTaxiTrigger.cs) |
+| Key pickup and locked gate | [`KeyPickup.cs`](Assets/Script/KeyPickup.cs), [`GateUnlock.cs`](Assets/Script/GateUnlock.cs) |
+| On-screen messages that create their own UI if none exists | [`SimpleUIMessage.cs`](Assets/Script/SimpleUIMessage.cs) |
+| Ending sequence with video, story text and timeout handling | [`EndingSequenceManager.cs`](Assets/Script/EndingSequenceManager.cs) |
 
----
+**Tech:** Unity 6 (6000.3), C#, URP, coroutines, trigger colliders, TextMeshPro, VideoPlayer, Git LFS
 
-## 🚀 Key Achievements
+## Known issues and planned fixes
 
-* Built a fully playable horror game prototype from scratch in **only 7 days**.
-* Designed reusable gameplay systems using **Object-Oriented Programming (OOP)** principles.
-* Implemented event-driven gameplay mechanics using Unity's scripting system.
-* Developed immersive horror sequences using animations, lighting transitions, audio triggers, and scripted events.
-* Created optimized game environments with efficient asset management and scene organization.
-* Integrated responsive UI elements for gameplay feedback and player interaction.
-* Managed the complete development lifecycle including planning, implementation, debugging, testing, and deployment.
-* Maintained project version control using **Git** and **GitHub** throughout development.
+- [ ] **Not optimised.** The project is large and uses heavy textures. Next: profile it, compress textures, and add LODs and occlusion culling.
+- [ ] **Unused assets** and demo scenes are still in the project and should be removed.
+- [ ] **Key state is a static variable** that is never reset, so it can carry over if the scene is reloaded. It should move to a game-state object.
+- [ ] **Key and gate have no sound** assigned in the scene yet.
+- [ ] **No pause menu, settings or saving.**
+- [ ] **No enemy encounter yet.** Tension comes from the setting and story.
+- [ ] **Story text is Hinglish only.** English subtitles are planned.
+- [ ] **No downloadable build yet.**
 
----
+## Run it
 
-## 🛠️ Tech Stack
+1. Install [Git LFS](https://git-lfs.com), then clone this repository. It is a large download.
+2. Open it in Unity 6000.3.10f1 or a later 6000.3 version.
+3. Open `Assets/Scenes/IntroScene.unity` and press Play.
 
-* **Game Engine:** Unity
-* **Programming Language:** C#
-* **3D Modeling:** Blender
-* **Version Control:** Git & GitHub
-* **UI Framework:** Unity UI Toolkit / Canvas System
-* **IDE:** Visual Studio
+## Credits
 
----
-
-## 🧠 Technical Skills Demonstrated
-
-* Unity Game Development
-* C# Programming
-* Object-Oriented Programming (OOP)
-* Gameplay System Architecture
-* Event-Driven Programming
-* Finite State Machine (FSM) Concepts
-* Physics and Collision Handling
-* Scene Management
-* UI/UX Design
-* Animation Integration
-* Audio System Integration
-* Lighting & Post Processing
-* Performance Optimization
-* Debugging & Testing
-* Git Version Control
-* Rapid Prototyping
-* Software Engineering Best Practices
-
----
-
-## 📂 Project Architecture
-
-The project follows a modular architecture where individual gameplay systems are separated into reusable components, including:
-
-* Player Controller
-* Interaction System
-* Game Manager
-* UI Manager
-* Audio Manager
-* Inventory System
-* Puzzle Manager
-* Trigger/Event System
-* Scene Controller
-* Save & Checkpoint Logic
-
-This modular structure improves maintainability, scalability, and future feature development.
-
----
-
-## 📈 Development Process
-
-The project was completed using an iterative development approach:
-
-1. Game concept and planning
-2. Core gameplay implementation
-3. Level design and environment creation
-4. Horror event scripting
-5. UI development
-6. Audio and lighting integration
-7. Bug fixing, optimization, and final polish
-
----
-
-## 📚 Learning Outcomes
-
-This project strengthened practical experience in:
-
-* Rapid software development under strict deadlines
-* Designing scalable gameplay systems
-* Applying software engineering principles in game development
-* Managing project versions with Git and GitHub
-* Building immersive player experiences through visual and audio design
-* Debugging, optimization, and iterative testing
-* Translating a game concept into a polished playable prototype
-
----
-
-## 🌟 Impact
-
-Hollow Loop successfully transformed an initial concept into a polished and playable psychological horror experience within a **one-week development sprint**. The project demonstrates strong problem-solving abilities, rapid learning, efficient software development practices, and the capability to deliver high-quality interactive applications under tight deadlines.
-
----
-
-### 📌 Future Enhancements
-
-* Save and Load System
-* Multiple Endings
-* Advanced Enemy AI
-* Procedural Horror Events
-* Voice Acting
-* Controller Support
-* Enhanced Visual Effects
-* Steam Achievement Integration
-* Localization Support
-* Expanded Storyline and Chapters
-
-This version is much more ATS-friendly and professional, making it suitable for your GitHub README, portfolio, and resume while showcasing both your technical depth and software engineering practices.
+The environment art, taxi, terrain tools and first-person controller are third-party assets and belong to their creators. They include Viking Village, Forest Pack, ADG Textures, ALP Assets, GVOZDY, Handpainted Free Taxi Pack, Tom's Terrain Tools, Unity Starter Assets and Mini First Person Controller. The scripts listed above are the project's own.
